@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CueNotes — The Bridge Between Talking and Getting Things Done</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .animate-pulse-ring {
+      animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-50 antialiased selection:bg-indigo-500 selection:text-white min-h-screen flex flex-col">
+
+  <!-- Top Beta Announcement Banner -->
+  <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium shadow-md">
+    🚀 Public Beta Live: Download the CueNotes Android APK (<span class="font-mono font-semibold">v1.0.4-beta</span>) — The Bridge Between Talking &amp; Getting Things Done
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition">
+          <i data-lucide="mic" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white">
+          Cue<span class="text-indigo-400">Notes</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#core-pillars" class="hover:text-white transition">4 Core Pillars</a>
+        <a href="#app-replacement" class="hover:text-white transition">3-in-1 Replacement</a>
+        <a href="#stakeholders" class="hover:text-white transition">Investors &amp; Clients</a>
+        <a href="#download-hub" class="hover:text-white transition">APK Center</a>
+      </nav>
+
+      <!-- Header CTA Button -->
+      <button
+        onclick="triggerApkDownload()"
+        class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-md shadow-indigo-600/25 cursor-pointer"
+      >
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span>Download APK</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28">
+      <!-- Subtle Radial Background Glow -->
+      <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/35 via-slate-950 to-slate-950"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left Column: Positioning Copy & Primary CTAs -->
+          <div class="lg:col-span-6 space-y-7">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-semibold">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>The Bridge Between Talking &amp; Getting Things Done</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+              The bridge between <br />
+              <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">
+                talking and getting things done.
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+              Speak naturally once. CueNotes separates your <strong class="text-white">ideas into clean notes</strong>, extracts <strong class="text-white">commitments as tracked tasks</strong> with smart overdue alerts, and books events directly onto your <strong class="text-white">Google Calendar</strong>.
+            </p>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="flex flex-col sm:flex-row gap-4 pt-1">
+              <button
+                onclick="triggerApkDownload()"
+                class="inline-flex items-center justify-center gap-3.5 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-semibold px-7 py-4 rounded-2xl text-base transition shadow-xl shadow-indigo-600/30 cursor-pointer"
+              >
+                <i data-lucide="download" class="w-5 h-5 shrink-0"></i>
+                <div class="text-left">
+                  <div>Download Android APK</div>
+                  <div class="text-[11px] font-normal text-indigo-200">
+                    v1.0.4-beta • 28.4 MB • Direct Install
+                  </div>
+                </div>
+              </button>
+
+              <a
+                href="#early-access"
+                onclick="selectLeadRole('Investor')"
+                class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold px-6 py-4 rounded-2xl text-base transition"
+              >
+                <span>Request Investor / Client Deck</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <!-- Live Trust Metrics -->
+            <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-slate-800/80 max-w-lg">
+              <div>
+                <div class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-1">
+                  <span id="install-counter">342</span><span>+</span>
+                </div>
+                <div class="text-xs text-slate-400 mt-0.5">Beta APK Installs</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-bold text-white">&lt; 1.2s</div>
+                <div class="text-xs text-slate-400 mt-0.5">AI Extraction</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-bold text-indigo-400">3-in-1</div>
+                <div class="text-xs text-slate-400 mt-0.5">App Replacement</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 3-Way Voice Splitter Simulator -->
+          <div class="lg:col-span-6">
+            <div class="relative mx-auto max-w-xl rounded-3xl border border-slate-800 bg-slate-900/95 p-5 sm:p-6 shadow-2xl shadow-indigo-950/60">
+              <!-- Card Header -->
+              <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-xs font-semibold text-slate-200">Live Voice-to-Action Splitter</span>
+                </div>
+                <span class="text-[11px] font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-md">Interactive Demo</span>
+              </div>
+
+              <!-- Sample Prompt Selector Pills -->
+              <div class="mt-4">
+                <span class="text-[11px] font-medium text-slate-400 block mb-2">Choose a spoken scenario or edit the transcript to test live splitting:</span>
+                <div class="flex flex-wrap gap-1.5" id="preset-buttons">
+                  <button
+                    onclick="loadPreset(0)"
+                    id="preset-btn-0"
+                    class="preset-btn text-xs font-medium px-3 py-1.5 rounded-lg bg-indigo-600 text-white transition cursor-pointer"
+                  >
+                    Founder / Work Update
+                  </button>
+                  <button
+                    onclick="loadPreset(1)"
+                    id="preset-btn-1"
+                    class="preset-btn text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer"
+                  >
+                    Client Meeting Follow-up
+                  </button>
+                  <button
+                    onclick="loadPreset(2)"
+                    id="preset-btn-2"
+                    class="preset-btn text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer"
+                  >
+                    Daily Errands &amp; Deadlines
+                  </button>
+                </div>
+              </div>
+
+              <!-- Simulated Voice Input Box -->
+              <div class="mt-4 p-4 rounded-2xl bg-slate-950 border border-slate-800 focus-within:border-indigo-500/60 transition">
+                <div class="flex items-center justify-between text-xs text-indigo-400 font-medium mb-2">
+                  <div class="flex items-center gap-1.5">
+                    <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                    <span>1 Spoken Voice Memo (Raw Speech)</span>
+                  </div>
+                  <button
+                    onclick="simulateVoiceRecord()"
+                    id="record-sim-btn"
+                    class="inline-flex items-center gap-1 text-[11px] bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 px-2.5 py-1 rounded-md transition cursor-pointer"
+                  >
+                    <i data-lucide="sparkles" class="w-3 h-3"></i>
+                    <span>Split Speech</span>
+                  </button>
+                </div>
+                <textarea
+                  id="voice-input-text"
+                  rows="3"
+                  class="w-full bg-transparent text-sm text-slate-200 italic leading-relaxed focus:outline-none resize-none"
+                  placeholder="Speak or type messy thoughts, tasks, and calendar meetings..."
+                >Great product insight from user testing: users love one-tap voice capture. Remind me to review the overdue Android crash logs today at 5 PM, and schedule our Q1 investor pitch tomorrow at 11 AM.</textarea>
+              </div>
+
+              <!-- Extraction Divider Badge -->
+              <div class="my-3.5 flex justify-center">
+                <div id="ai-status-badge" class="px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-[11px] font-medium text-indigo-300 transition">
+                  ↓ Split into 1 Clean Note + 1 Tracked Task + 1 Calendar Event
+                </div>
+              </div>
+
+              <!-- Extracted 3-Way Outputs Container -->
+              <div id="extracted-actions-container" class="space-y-2.5">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Core Pillars Section -->
+    <section id="core-pillars" class="py-20 border-t border-slate-900 bg-slate-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Why CueNotes Wins</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">4 Core Pillars of Voice Execution</h2>
+          <p class="text-slate-400 mt-3 text-sm sm:text-base">
+            Most voice apps stop at raw transcription. CueNotes separates ideas from commitments and ensures nothing slips through the cracks.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Pillar 1: Spoken Thoughts -> Structured Notes + Tasks -->
+          <div class="p-7 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                  <i data-lucide="split" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full">Pillar 01</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2.5">Spoken Thoughts &rarr; Structured Notes + Tasks</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Speak naturally once; CueNotes intelligently separates your <strong class="text-white">ideas &amp; context</strong> (saved as clean, structured notes) from your <strong class="text-white">commitments</strong> (extracted as actionable tasks).
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center gap-3 text-xs text-slate-400">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-500/20 font-medium">💡 Idea &rarr; Clean Note</span>
+              <span class="px-2.5 py-1 rounded-lg bg-violet-500/10 text-violet-300 border border-violet-500/20 font-medium">✅ Action &rarr; Task Item</span>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Smart Reminders & Overdue Tracking -->
+          <div class="p-7 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-amber-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                  <i data-lucide="bell-ring" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full">Pillar 02</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2.5">Smart Reminders &amp; Overdue Tracking</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Tasks don&apos;t get lost in a wall of text—CueNotes tracks deadlines, sends timely push reminders, and actively flags overdue tasks so nothing slips through the cracks.
+              </p>
+            </div>
+            <!-- Mini Active Reminder + Overdue Alert UI Preview -->
+            <div class="mt-6 p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-200 font-medium flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                  Send signed NDA to client
+                </span>
+                <span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 border border-rose-500/30 font-semibold text-[11px]">Overdue • 2h ago</span>
+              </div>
+              <div class="flex items-center justify-between text-xs pt-1.5 border-t border-slate-800/80">
+                <span class="text-slate-300 flex items-center gap-1.5">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i>
+                  Follow up on Beta APK feedback
+                </span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold text-[11px]">Reminder • 4:00 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 3: Two-Way / Direct Calendar Sync -->
+          <div class="p-7 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                  <i data-lucide="calendar-sync" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">Pillar 03</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2.5">Two-Way / Direct Calendar Sync</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Automatically books scheduled tasks, calls, and time-blocked events straight onto your <strong class="text-white">Google Calendar</strong> without manual copy-pasting or switching apps.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-emerald-300">
+              <span class="flex items-center gap-1.5 font-medium">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                Instant Google Calendar API Booking
+              </span>
+              <span class="font-mono text-slate-400">Zero Copy-Paste</span>
+            </div>
+          </div>
+
+          <!-- Pillar 4: 3-in-1 App Replacement -->
+          <div class="p-7 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-violet-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
+                  <i data-lucide="layers" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono text-violet-400 bg-violet-500/10 px-2.5 py-1 rounded-full">Pillar 04</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2.5">3-in-1 App Replacement</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Eliminate app-switching friction. CueNotes replaces your <strong class="text-white">Voice Memo App</strong>, your <strong class="text-white">To-Do / Reminder App</strong>, and <strong class="text-white">Manual Calendar Entry</strong> in one unified tap.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-violet-300">
+              <span class="font-medium">1 Tap &rarr; 3 Workflows Automated</span>
+              <a href="#app-replacement" class="underline hover:text-white">See Breakdown &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual 3-in-1 App Replacement Breakdown Section -->
+    <section id="app-replacement" class="py-20 border-t border-slate-900 bg-gradient-to-b from-slate-900/40 to-slate-950">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-violet-400">Consolidate Your Stack</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">3-in-1 App Replacement</h2>
+          <p class="text-slate-400 mt-3 text-sm sm:text-base">
+            Stop juggling three fragmented apps just to remember one idea. Speak once and let CueNotes handle the rest.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-11 gap-6 items-center">
+          <!-- Left 3 Fragmented Apps -->
+          <div class="lg:col-span-5 space-y-3.5">
+            <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center">
+                  <i data-lucide="mic-off" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-slate-200 line-through decoration-rose-500/70">Voice Memo Recorder App</div>
+                  <div class="text-xs text-slate-500">Unsearchable audio files you never replay</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded-full">Replaced</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center">
+                  <i data-lucide="list-todo" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-slate-200 line-through decoration-rose-500/70">To-Do &amp; Reminder App</div>
+                  <div class="text-xs text-slate-500">Manual typing, missed deadlines, zero context</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded-full">Replaced</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center">
+                  <i data-lucide="calendar-x" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-slate-200 line-through decoration-rose-500/70">Manual Calendar Entry</div>
+                  <div class="text-xs text-slate-500">Tedious copy-pasting of dates, titles &amp; times</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded-full">Replaced</span>
+            </div>
+          </div>
+
+          <!-- Center Arrow Connector -->
+          <div class="lg:col-span-1 flex justify-center py-2">
+            <div class="w-12 h-12 rounded-full bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 rotate-90 lg:rotate-0">
+              <i data-lucide="arrow-right" class="w-6 h-6"></i>
+            </div>
+          </div>
+
+          <!-- Right Unified CueNotes Card -->
+          <div class="lg:col-span-5">
+            <div class="p-7 rounded-3xl bg-gradient-to-br from-indigo-950/90 via-slate-900 to-violet-950/80 border-2 border-indigo-500/50 shadow-2xl shadow-indigo-950/50 space-y-5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-600/30">
+                    <i data-lucide="mic" class="w-5 h-5 text-white"></i>
+                  </div>
+                  <div>
+                    <div class="text-lg font-extrabold text-white">CueNotes All-in-One</div>
+                    <div class="text-xs text-indigo-300">Speak Once &rarr; Done Everywhere</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-full">3-in-1</span>
+              </div>
+
+              <div class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+                <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center gap-2.5">
+                  <i data-lucide="file-text" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                  <span><strong>Clean Notes:</strong> Ideas organized &amp; searchable</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center gap-2.5">
+                  <i data-lucide="bell-ring" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span><strong>Smart Tasks:</strong> Deadline reminders &amp; overdue tracking</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center gap-2.5">
+                  <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span><strong>Calendar Sync:</strong> Auto-booked on Google Calendar</span>
+                </div>
+              </div>
+
+              <button
+                onclick="triggerApkDownload()"
+                class="w-full inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3.5 px-5 rounded-xl text-sm transition shadow-lg shadow-indigo-600/25 cursor-pointer"
+              >
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Try the 3-in-1 App (Download APK)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Stakeholder Tabs: Everyday Users, Investors, Enterprise Clients -->
+    <section id="stakeholders" class="py-20 border-t border-slate-900 bg-slate-900/25">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Built for Users, Backed for Scale</h2>
+          <p class="text-slate-400 mt-2 text-sm sm:text-base">Select your role to explore how CueNotes creates immediate value.</p>
+        </div>
+
+        <!-- Tab Controls -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-10">
+          <button
+            onclick="switchStakeholderTab('users')"
+            id="tab-btn-users"
+            class="stakeholder-tab flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-lg shadow-indigo-600/25 transition cursor-pointer"
+          >
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>For Everyday Users</span>
+          </button>
+
+          <button
+            onclick="switchStakeholderTab('investors')"
+            id="tab-btn-investors"
+            class="stakeholder-tab flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition cursor-pointer"
+          >
+            <i data-lucide="trending-up" class="w-4 h-4"></i>
+            <span>For Investors</span>
+          </button>
+
+          <button
+            onclick="switchStakeholderTab('clients')"
+            id="tab-btn-clients"
+            class="stakeholder-tab flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition cursor-pointer"
+          >
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span>For Enterprise Clients</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Stakeholder Content Card -->
+        <div class="p-7 sm:p-10 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl">
+          <!-- Panel 1: Everyday Users -->
+          <div id="tab-panel-users" class="stakeholder-panel grid md:grid-cols-2 gap-8 items-center">
+            <div class="space-y-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Personal Productivity</span>
+              <h3 class="text-2xl font-bold text-white">Capture ideas on the move without typing</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Whether you are commuting, walking between meetings, or wrapping up a call, speak once and let CueNotes organize your notes, tasks, and calendar automatically.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-300 pt-2">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Free access to all core 3-in-1 voice features in Beta</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Smart reminders &amp; overdue task alerts so nothing slips</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Direct Android APK install with fast updates</span>
+                </li>
+              </ul>
+            </div>
+            <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+              <div class="text-base font-semibold text-white">Ready to test on your Android phone?</div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Install our lightweight 28.4 MB APK and turn your first voice note into structured notes, tasks, and calendar events in under 30 seconds.
+              </p>
+              <button
+                onclick="triggerApkDownload()"
+                class="w-full inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3.5 px-4 rounded-xl text-sm transition cursor-pointer shadow-lg shadow-indigo-600/20"
+              >
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Download Beta APK (v1.0.4-beta)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel 2: Investors -->
+          <div id="tab-panel-investors" class="stakeholder-panel hidden grid md:grid-cols-2 gap-8 items-center">
+            <div class="space-y-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Pre-Seed / Angel Opportunity</span>
+              <h3 class="text-2xl font-bold text-white">The Execution Layer for Voice AI</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Transcription is a commodity; workflow execution is the moat. CueNotes bridges the gap between passive voice memos and active daily execution across notes, tasks, and calendars.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-300 pt-2">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Working Android Beta APK ready for live due-diligence testing</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>High-retention 3-in-1 daily utility replacing three separate apps</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Clear B2B expansion path: Slack, Notion, HubSpot &amp; CRM voice sync</span>
+                </li>
+              </ul>
+            </div>
+            <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-3">
+              <div class="text-base font-semibold text-white">Evaluate the Live Product Today</div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Download the APK directly to test latency and accuracy on your own device, or request our pitch deck &amp; traction metrics.
+              </p>
+              <button
+                onclick="triggerApkDownload()"
+                class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-4 rounded-xl text-sm transition cursor-pointer"
+              >
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Download Investor Test Build (.APK)</span>
+              </button>
+              <a
+                href="#early-access"
+                onclick="selectLeadRole('Investor')"
+                class="w-full inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition"
+              >
+                <span>Request Pitch Deck &amp; Founder Call</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Panel 3: Enterprise Clients -->
+          <div id="tab-panel-clients" class="stakeholder-panel hidden grid md:grid-cols-2 gap-8 items-center">
+            <div class="space-y-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-violet-400">B2B &amp; Custom Deployment</span>
+              <h3 class="text-2xl font-bold text-white">Custom AI Voice Workflows for Your Team</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Need voice-to-CRM updates for field sales reps, logistics logging, or white-label mobile integration? Deploy CueNotes&apos; voice execution engine inside your organization.
+              </p>
+              <ul class="space-y-2.5 text-sm text-slate-300 pt-2">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-400 shrink-0"></i>
+                  <span>Custom webhooks &amp; API connectors for internal ERPs/CRMs</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-400 shrink-0"></i>
+                  <span>Cross-platform iOS &amp; Android builds available</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-violet-400 shrink-0"></i>
+                  <span>Dedicated engineering &amp; SLA support</span>
+                </li>
+              </ul>
+            </div>
+            <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+              <div class="text-base font-semibold text-white">Evaluate Our Mobile Engineering</div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Install the CueNotes reference app to evaluate our UI responsiveness, audio handling, and AI accuracy firsthand.
+              </p>
+              <a
+                href="#early-access"
+                onclick="selectLeadRole('Enterprise Client')"
+                class="w-full inline-flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-500 text-white font-semibold py-3.5 px-4 rounded-xl text-sm transition"
+              >
+                <span>Schedule a Custom Enterprise Demo</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Direct APK Download Center -->
+    <section id="download-hub" class="py-20 border-t border-slate-900">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 p-7 sm:p-12 shadow-2xl">
+          <!-- Top Bar -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full mb-3">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span>Signed &amp; Verified Android Build</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white">Direct APK Download Center</h2>
+              <p class="text-sm text-slate-400 mt-1">
+                Skip Play Store waitlists. Install the latest CueNotes Beta build directly on any Android device.
+              </p>
+            </div>
+
+            <button
+              onclick="triggerApkDownload()"
+              class="shrink-0 inline-flex items-center justify-center gap-3 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-bold px-6 py-4 rounded-2xl transition shadow-lg shadow-indigo-600/25 cursor-pointer"
+            >
+              <i data-lucide="download" class="w-5 h-5"></i>
+              <span>Download .APK (28.4 MB)</span>
+            </button>
+          </div>
+
+          <!-- Release Metadata Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-6 border-b border-slate-800 text-sm">
+            <div>
+              <span class="text-slate-500 block text-xs">Version</span>
+              <span class="font-mono font-semibold text-white">v1.0.4-beta</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block text-xs">Release Date</span>
+              <span class="font-semibold text-white">December 2026</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block text-xs">Compatibility</span>
+              <span class="font-semibold text-white">Android 9.0+</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block text-xs">Package Type</span>
+              <span class="font-semibold text-white">Universal APK</span>
+            </div>
+          </div>
+
+          <!-- Founder Live Testing Tool: Configure Custom APK URL -->
+          <div class="py-5 border-b border-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-semibold text-indigo-400 flex items-center gap-1.5">
+                  <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                  <span>Configure Custom APK URL (Founder Testing Mode)</span>
+                </span>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                  Paste your real GitHub Release, Google Drive, or S3 <code class="text-slate-300">.apk</code> link below to test real device downloads right now.
+                </p>
+              </div>
+              <button
+                onclick="toggleApkUrlConfig()"
+                class="self-start sm:self-center text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-xl border border-slate-700 transition cursor-pointer"
+              >
+                Configure APK Link
+              </button>
+            </div>
+
+            <div id="apk-url-config-panel" class="hidden mt-4 p-4 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row gap-3">
+              <input
+                type="url"
+                id="custom-apk-url-input"
+                placeholder="https://github.com/shubham/cuenotes/releases/download/v1.0.4/app-release.apk"
+                class="flex-grow rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              />
+              <button
+                onclick="saveCustomApkUrl()"
+                class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+              >
+                Save &amp; Apply URL
+              </button>
+            </div>
+            <div id="active-apk-url-badge" class="hidden mt-2 text-[11px] text-emerald-400 font-mono truncate"></div>
+          </div>
+
+          <!-- 3-Step Installation Guide -->
+          <div class="pt-6">
+            <h3 class="text-sm font-semibold text-white flex items-center gap-2 mb-4">
+              <i data-lucide="smartphone" class="w-4 h-4 text-indigo-400"></i>
+              <span>Quick 3-Step Android APK Installation Guide:</span>
+            </h3>
+            <ol class="grid sm:grid-cols-3 gap-4 text-xs text-slate-300">
+              <li class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+                <strong class="text-white block mb-1.5 text-sm">Step 1: Download</strong>
+                Tap the download button above to save <code class="text-indigo-300">CueNotes-Beta-v1.0.4.apk</code> to your Android phone.
+              </li>
+              <li class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+                <strong class="text-white block mb-1.5 text-sm">Step 2: Allow Permission</strong>
+                Open the file from your browser notifications. If prompted, tap <em>Settings &rarr; Allow from this source</em>.
+              </li>
+              <li class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+                <strong class="text-white block mb-1.5 text-sm">Step 3: Sign In &amp; Speak</strong>
+                Tap <em>Install</em>, connect your Google Calendar, and record your first voice command.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Early Access & Lead Capture Form -->
+    <section id="early-access" class="py-20 border-t border-slate-900 bg-slate-900/20">
+      <div class="max-w-xl mx-auto px-4 sm:px-6 text-center">
+        <h2 class="text-3xl font-bold text-white">Stay Connected with CueNotes</h2>
+        <p class="text-slate-400 text-sm mt-2 mb-8">
+          Get notified when new APK builds drop, request iOS TestFlight access, or connect with our founder for investment and partnership inquiries.
+        </p>
+
+        <!-- Confirmation Message (Hidden Initially) -->
+        <div id="form-confirmation" class="hidden p-7 rounded-3xl bg-emerald-950/40 border border-emerald-500/30 text-left space-y-3">
+          <div class="flex items-center gap-2.5 text-emerald-400 font-bold text-base">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            <span>You&apos;re on the CueNotes Priority List!</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed" id="confirmation-details">
+            Thank you! We&apos;ve registered your email and will send your tailored access link shortly.
+          </p>
+          <button
+            onclick="resetLeadForm()"
+            class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 underline cursor-pointer pt-1"
+          >
+            Register another email
+          </button>
+        </div>
+
+        <!-- Lead Capture Form -->
+        <form id="lead-capture-form" onsubmit="handleLeadSubmit(event)" class="space-y-4 text-left bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl">
+          <div>
+            <label for="role-select" class="block text-xs font-semibold text-slate-300 mb-1.5">I am joining as a...</label>
+            <select
+              id="role-select"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500 transition"
+            >
+              <option value="Beta Tester">Beta User (Android / iOS TestFlight)</option>
+              <option value="Investor">Investor / Angel / VC</option>
+              <option value="Enterprise Client">Enterprise Client / Business Partner</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="lead-email" class="block text-xs font-semibold text-slate-300 mb-1.5">Work or Personal Email</label>
+            <input
+              type="email"
+              id="lead-email"
+              required
+              placeholder="you@company.com"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-semibold py-3.5 rounded-xl text-sm transition shadow-lg shadow-indigo-600/25 cursor-pointer"
+          >
+            Get Early Access &amp; Updates
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-900 py-10 text-xs text-slate-500 bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-slate-300 font-semibold text-sm">
+        <div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center">
+          <i data-lucide="mic" class="w-4 h-4 text-white"></i>
+        </div>
+        <span>CueNotes</span>
+      </div>
+      <div>&copy; 2026 CueNotes by ShubhamTech. All rights reserved.</div>
+      <div class="flex gap-6">
+        <a href="#download-hub" class="hover:text-slate-300 transition">Download APK</a>
+        <a href="#stakeholders" class="hover:text-slate-300 transition">Investors</a>
+        <a href="#early-access" class="hover:text-slate-300 transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Post-Download APK Instruction Modal -->
+  <div
+    id="apk-install-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+  >
+    <div class="max-w-md w-full rounded-3xl bg-slate-900 border border-slate-700 p-6 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5 text-emerald-400 font-bold text-base">
+          <i data-lucide="file-check" class="w-5 h-5"></i>
+          <span>APK Download Initiated!</span>
+        </div>
+        <button
+          onclick="closeApkModal()"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-white">CueNotes-Beta-v1.0.4.apk</div>
+            <div class="text-[11px] text-slate-400">28.4 MB • Android 9.0+</div>
+          </div>
+        </div>
+        <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">Ready</span>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Open <strong class="text-white">CueNotes-Beta-v1.0.4.apk</strong> from your Android browser&apos;s Downloads bar. If Android prompts you to allow installations from unknown sources, tap <strong class="text-white">Settings &rarr; Allow from this source</strong> to complete installation.
+      </p>
+
+      <div class="pt-1 flex items-center justify-between gap-3">
+        <span id="modal-download-mode-label" class="text-[11px] text-slate-500">Demo mode: simulated APK trigger</span>
+        <button
+          onclick="closeApkModal()"
+          class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // 1. Sample Voice Scenarios Splitting into 3 Distinct Outputs (Note + Tracked Task + Calendar Event)
+    const VOICE_PRESETS = [
+      {
+        transcript: "Great product insight from user testing: users love one-tap voice capture. Remind me to review the overdue Android crash logs today at 5 PM, and schedule our Q1 investor pitch tomorrow at 11 AM.",
+        summaryBadge: "↓ Split into 1 Clean Note + 1 Tracked Task + 1 Calendar Event",
+        outputs: [
+          {
+            type: "note",
+            badge: "Clean Structured Note",
+            title: "User Testing Insight: One-Tap Voice Capture",
+            meta: "Saved to Ideas & Product Notes",
+            tag: "Idea Captured"
+          },
+          {
+            type: "task",
+            badge: "Tracked Task • Smart Reminder",
+            title: "Review Android crash logs",
+            meta: "Reminder: Today at 5:00 PM • Overdue Watch Active",
+            tag: "Due Today"
+          },
+          {
+            type: "calendar",
+            badge: "Direct Google Calendar Sync",
+            title: "Q1 Investor Pitch",
+            meta: "Auto-booked: Tomorrow • 11:00 AM – 11:45 AM",
+            tag: "Synced"
+          }
+        ]
+      },
+      {
+        transcript: "Note from Acme Corp discovery call: their field reps spend 40 minutes daily typing CRM logs. Remind me to send their custom API proposal by Friday, and book a follow-up demo next Tuesday at 2:30 PM.",
+        summaryBadge: "↓ Split into 1 Clean Note + 1 Tracked Task + 1 Calendar Event",
+        outputs: [
+          {
+            type: "note",
+            badge: "Clean Structured Note",
+            title: "Acme Corp Pain Point: 40 mins/day lost on manual CRM entry",
+            meta: "Saved to Client Discovery Notes",
+            tag: "Client Context"
+          },
+          {
+            type: "task",
+            badge: "Tracked Task • Smart Reminder",
+            title: "Send custom API proposal to Acme Corp",
+            meta: "Deadline: This Friday • Auto-flags if overdue",
+            tag: "Deadline Set"
+          },
+          {
+            type: "calendar",
+            badge: "Direct Google Calendar Sync",
+            title: "Acme Corp Follow-Up Demo",
+            meta: "Auto-booked: Next Tuesday • 2:30 PM – 3:15 PM",
+            tag: "Synced"
+          }
+        ]
+      },
+      {
+        transcript: "Idea for weekend meal prep: try high-protein Mediterranean bowls. Remind me to pick up dry cleaning before 6 PM today, and block tomorrow morning at 7 AM for a 5K run.",
+        summaryBadge: "↓ Split into 1 Clean Note + 1 Tracked Task + 1 Calendar Event",
+        outputs: [
+          {
+            type: "note",
+            badge: "Clean Structured Note",
+            title: "Weekend Meal Prep: High-protein Mediterranean bowls",
+            meta: "Saved to Personal Notes",
+            tag: "Idea Captured"
+          },
+          {
+            type: "task",
+            badge: "Tracked Task • Smart Reminder",
+            title: "Pick up dry cleaning",
+            meta: "Reminder: Today at 5:30 PM • Due before 6 PM",
+            tag: "Due Today"
+          },
+          {
+            type: "calendar",
+            badge: "Direct Google Calendar Sync",
+            title: "Morning 5K Run",
+            meta: "Auto-booked: Tomorrow • 7:00 AM – 7:45 AM",
+            tag: "Synced"
+          }
+        ]
+      }
+    ];
+
+    // Render Extracted 3-Way Cards (Note, Task, Calendar)
+    function renderActionCards(outputs, summaryText) {
+      const container = document.getElementById("extracted-actions-container");
+      const statusBadge = document.getElementById("ai-status-badge");
+      statusBadge.textContent = summaryText;
+
+      container.innerHTML = outputs.map(item => {
+        let cardStyle = "bg-emerald-950/35 border-emerald-500/35";
+        let iconName = "calendar-check";
+        let iconColor = "text-emerald-400";
+        let badgeColor = "text-emerald-300";
+        let pillStyle = "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+
+        if (item.type === "note") {
+          cardStyle = "bg-sky-950/35 border-sky-500/35";
+          iconName = "file-text";
+          iconColor = "text-sky-400";
+          badgeColor = "text-sky-300";
+          pillStyle = "bg-sky-500/15 text-sky-300 border-sky-500/30";
+        } else if (item.type === "task") {
+          cardStyle = "bg-amber-950/30 border-amber-500/35";
+          iconName = "bell-ring";
+          iconColor = "text-amber-400";
+          badgeColor = "text-amber-300";
+          pillStyle = "bg-amber-500/15 text-amber-300 border-amber-500/30";
+        }
+
+        return `
+          <div class="p-3.5 rounded-2xl border ${cardStyle} flex items-start justify-between gap-3 transition-all">
+            <div class="flex items-start gap-3">
+              <i data-lucide="${iconName}" class="w-5 h-5 ${iconColor} shrink-0 mt-0.5"></i>
+              <div>
+                <div class="text-[11px] font-semibold ${badgeColor}">${item.badge}</div>
+                <div class="text-sm font-medium text-white">${item.title}</div>
+                <div class="text-xs text-slate-400 mt-0.5">${item.meta}</div>
+              </div>
+            </div>
+            <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-md border ${pillStyle}">${item.tag}</span>
+          </div>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    // Load a Preset Scenario
+    function loadPreset(index) {
+      const preset = VOICE_PRESETS[index];
+      document.getElementById("voice-input-text").value = preset.transcript;
+
+      document.querySelectorAll(".preset-btn").forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = "preset-btn text-xs font-medium px-3 py-1.5 rounded-lg bg-indigo-600 text-white transition cursor-pointer";
+        } else {
+          btn.className = "preset-btn text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer";
+        }
+      });
+
+      renderActionCards(preset.outputs, preset.summaryBadge);
+    }
+
+    // Dynamic 3-Way Parser when user edits/types their own text
+    function simulateVoiceRecord() {
+      const rawText = document.getElementById("voice-input-text").value.trim();
+      const statusBadge = document.getElementById("ai-status-badge");
+      if (!rawText) return;
+
+      statusBadge.textContent = "⏳ Separating ideas, tasks & calendar events...";
+
+      setTimeout(() => {
+        const segments = rawText.split(/\. |, and | and /i).map(s => s.trim()).filter(Boolean);
+        const outputs = [];
+
+        segments.forEach(seg => {
+          const isCalendar = /(schedule|book|meeting|call|sync|pitch|demo|am|pm|tomorrow|tuesday|wednesday|thursday)/i.test(seg);
+          const isTask = /(remind|todo|to-do|review|send|pick up|buy|finish|submit|overdue|friday|before)/i.test(seg);
+
+          if (isCalendar && !outputs.some(o => o.type === "calendar")) {
+            outputs.push({
+              type: "calendar",
+              badge: "Direct Google Calendar Sync",
+              title: seg.charAt(0).toUpperCase() + seg.slice(1),
+              meta: "Auto-booked straight onto Google Calendar",
+              tag: "Synced"
+            });
+          } else if (isTask && !outputs.some(o => o.type === "task")) {
+            outputs.push({
+              type: "task",
+              badge: "Tracked Task • Smart Reminder",
+              title: seg.charAt(0).toUpperCase() + seg.slice(1),
+              meta: "Deadline tracked with overdue alert enabled",
+              tag: "Reminder Set"
+            });
+          } else if (!outputs.some(o => o.type === "note")) {
+            outputs.push({
+              type: "note",
+              badge: "Clean Structured Note",
+              title: seg.charAt(0).toUpperCase() + seg.slice(1),
+              meta: "Saved as structured idea note",
+              tag: "Idea Captured"
+            });
+          }
+        });
+
+        if (outputs.length === 0) {
+          outputs.push({
+            type: "note",
+            badge: "Clean Structured Note",
+            title: rawText,
+            meta: "Saved to CueNotes",
+            tag: "Captured"
+          });
+        }
+
+        renderActionCards(outputs, `↓ Split into ${outputs.length} Structured Output${outputs.length > 1 ? "s" : ""} in 0.8s`);
+      }, 320);
+    }
+
+    // Initialize default simulator state
+    loadPreset(0);
+
+    // 2. Stakeholder Tab Switching
+    function switchStakeholderTab(tabName) {
+      document.querySelectorAll(".stakeholder-tab").forEach(btn => {
+        btn.className = "stakeholder-tab flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition cursor-pointer";
+      });
+
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.className = "stakeholder-tab flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-lg shadow-indigo-600/25 transition cursor-pointer";
+
+      document.querySelectorAll(".stakeholder-panel").forEach(panel => panel.classList.add("hidden"));
+      document.getElementById(`tab-panel-${tabName}`).classList.remove("hidden");
+    }
+
+    // 3. Custom APK URL Configurator + Download Trigger
+    let customApkUrl = "https://github.com/shubhamsingh2468/Say-Notes-MVP-Frontend/releases/tag/v1.0.4-beta";
+    let installCount = 342;
+
+    function toggleApkUrlConfig() {
+      const panel = document.getElementById("apk-url-config-panel");
+      panel.classList.toggle("hidden");
+    }
+
+    function saveCustomApkUrl() {
+      const input = document.getElementById("custom-apk-url-input");
+      const badge = document.getElementById("active-apk-url-badge");
+      const modeLabel = document.getElementById("modal-download-mode-label");
+      const val = input.value.trim();
+
+      if (val) {
+        customApkUrl = val;
+        badge.textContent = `✓ Active Custom APK Link: ${customApkUrl}`;
+        badge.classList.remove("hidden");
+        modeLabel.textContent = "Live custom APK URL active";
+        document.getElementById("apk-url-config-panel").classList.add("hidden");
+      }
+    }
+
+    function triggerApkDownload() {
+      installCount += 1;
+      document.getElementById("install-counter").textContent = installCount;
+
+      if (customApkUrl) {
+        const a = document.createElement("a");
+        a.href = customApkUrl;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.download = "CueNotes-Beta-v1.0.4.apk";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } else {
+        const dummyContent = "CueNotes v1.0.4-beta Android APK Package Placeholder — Configure your real APK URL in the Direct APK Download Center.";
+        const blob = new Blob([dummyContent], { type: "application/vnd.android.package-archive" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "CueNotes-Beta-v1.0.4.apk";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById("apk-install-modal").classList.remove("hidden");
+    }
+
+    function closeApkModal() {
+      document.getElementById("apk-install-modal").classList.add("hidden");
+    }
+
+    // 4. Pre-select Role in Lead Capture Form
+    function selectLeadRole(roleValue) {
+      const selectEl = document.getElementById("role-select");
+      if (selectEl) {
+        selectEl.value = roleValue;
+      }
+    }
+
+    // 5. Handle Lead Capture Form Submission
+    function handleLeadSubmit(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById("lead-email");
+      const roleSelect = document.getElementById("role-select");
+      const email = emailInput.value.trim();
+      const role = roleSelect.value;
+
+      if (!email) return;
+
+      document.getElementById("lead-capture-form").classList.add("hidden");
+      const confirmationBox = document.getElementById("form-confirmation");
+      const detailsText = document.getElementById("confirmation-details");
+
+      detailsText.innerHTML = `We&apos;ve registered <strong class="text-white">${email}</strong> under <strong class="text-emerald-300">${role}</strong>. You&apos;ll receive direct release notes, TestFlight invites, and founder updates shortly.`;
+      confirmationBox.classList.remove("hidden");
+      emailInput.value = "";
+    }
+
+    function resetLeadForm() {
+      document.getElementById("form-confirmation").classList.add("hidden");
+      document.getElementById("lead-capture-form").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
